@@ -1,0 +1,25 @@
+# Runs tests/selftest.ps1 (the runner against a fake member, no agent accounts) on Windows, Linux and macOS
+# whenever the plugin is pushed to GitHub. PowerShell 7 comes preinstalled on all three GitHub machines.
+name: selftest
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-test with PowerShell 7
+        shell: pwsh
+        run: ./tests/selftest.ps1 -Shell pwsh
+      - name: Self-test with Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/selftest.ps1 -Shell powershell

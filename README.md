@@ -1,6 +1,6 @@
 # call-agents
 
-Version 0.2 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 and PowerShell 7; see `tests/tested-on.md`.
+Version 0.2.1 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 and PowerShell 7; see `tests/tested-on.md`.
 
 **call-agents** lets one AI agent call other AI agents installed on the same computer, such as Claude, Codex, Gemini or Grok, as if they were its own subagents. The caller writes a brief, a member runs it in its own CLI with its own model and tools, and the answer comes back to the caller to check. Use it when a different model is the point: an independent second solve, a source only one agent can reach, or a strength the caller lacks. The plugin works with any agent as caller and any set of members. It ships no fixed list of agents; `/localize` finds the CLIs installed on a computer and sets each one up.
 
@@ -19,3 +19,5 @@ Version 0.2 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 an
 ## Install
 
 Keep this folder in one place, then make the two skills visible to each agent that will act as a caller: link or copy `skills/call-agents` and `skills/localize` into that agent's skills folder, or tell the agent in its instructions where the two `SKILL.md` files are. The skills find the runner through this folder, so don't move it after installing. Finally, ask any caller to run `/localize`. Run it again whenever you install, update or remove an agent CLI.
+
+To check the runner on a new computer before setting up any agent, run `tests/selftest.ps1`. It uses a fake member, so it needs no accounts and costs nothing.

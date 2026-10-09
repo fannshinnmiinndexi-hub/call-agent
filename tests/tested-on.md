@@ -10,10 +10,18 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 | 2026-10-10 | Windows 11 Pro | 5.1 and 7.6.6 | Claude Code 2.1.294 | codex (dsh for the no-model check) | `tests/runner-tests.ps1` | All 13 pass in both: Chinese and emoji round trip, `-Dir`, `-Extra`, `-Model`, error messages, the member guard, a batch with failing calls, the same member twice in parallel, and the time limit stopping the member and everything it started |
 | 2026-10-10 | Windows 11 Pro | 7.6.6 | Claude Code 2.1.294 | claude, codex, grok, dsh | `conformance.ps1` for all four | All 8 pass for all four |
 | 2026-10-10 | Windows 11 Pro | 5.1 | Codex 0.161.0 | none | `/localize check` | Stopped before testing, correctly: Codex's own instructions forbid the home folder, and the skill says to stay within your own limits |
+| 2026-10-10 | Windows 11 Pro | 5.1 and 7.6.6 | Claude Code 2.1.294 | the fake member (`tests/fake`) | `tests/selftest.ps1` | All 19 pass in both: exact brief round trip (quotes, tab, Chinese, emoji), 300,000-character brief and answer, sessions, `-Model`, `-Extra` with spaces, `-Dir` with spaces, member flag and guard, six error cases, batch order and parallelism, and the time limit stopping a process the member started. A control run confirmed that process does write its file when not stopped |
+
+## Test scripts
+
+- `selftest.ps1`: the runner against a fake member. No accounts, no cost, about 2 minutes. Run it first on any new system.
+- `runner-tests.ps1`: the runner's options with a real member (default `codex`). About 10 short calls.
+- `../runner/conformance.ps1 -Member <name>`: one real member's adapter against the contract.
+- `../.github/workflows/selftest.yml`: runs `selftest.ps1` on Windows, Linux and macOS when the plugin is pushed to GitHub.
 
 ## Not tested yet
 
-- macOS and Linux. PowerShell 7 now passes on Windows, so the remaining risk is in the parts that differ by system: stopping a process tree, paths, and each CLI's behaviour there.
+- macOS and Linux. Both PowerShell versions pass on Windows; the self-test covers what differs by system (starting and stopping processes, paths, quoting, encoding) and is ready to run there, either through the GitHub workflow or by hand. Each agent CLI's own behaviour on those systems still needs `/localize` there.
 - Codex as a caller doing real work: it needs its own instructions to allow the home folder first.
 - Gemini or any other agent as a member or caller.
 
