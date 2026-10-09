@@ -49,3 +49,4 @@ Whether the member is signed in and actually answers is checked separately, with
 3. **Leave the CLI's settings alone,** except through the trust functions above. If the CLI refuses to run, for example because a folder is not trusted and auto-trust is off, or the user is not signed in, report that in `Error` so the user can fix it.
 4. **Keep the member flag.** The runner marks every member it starts, so a member cannot call members in turn. The adapter must not remove that mark from the environment.
 5. **Stand alone.** An adapter uses only what PowerShell provides, works in both Windows PowerShell 5.1 and PowerShell 7, and does not depend on other adapters.
+6. **ASCII only.** Windows PowerShell 5.1 misreads non-English characters in a script file saved as UTF-8 without a byte-order mark. If an adapter needs such text, build it from character numbers, for example `[char]0x6D4B`.

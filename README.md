@@ -1,6 +1,6 @@
 # call-agents
 
-Version 0.1 (2026-10-09). Tested on Windows only; see `tests/tested-on.md`.
+Version 0.2 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 and PowerShell 7; see `tests/tested-on.md`.
 
 **call-agents** lets one AI agent call other AI agents installed on the same computer, such as Claude, Codex, Gemini or Grok, as if they were its own subagents. The caller writes a brief, a member runs it in its own CLI with its own model and tools, and the answer comes back to the caller to check. Use it when a different model is the point: an independent second solve, a source only one agent can reach, or a strength the caller lacks. The plugin works with any agent as caller and any set of members. It ships no fixed list of agents; `/localize` finds the CLIs installed on a computer and sets each one up.
 
@@ -12,7 +12,7 @@ Version 0.1 (2026-10-09). Tested on Windows only; see `tests/tested-on.md`.
 
 ## Requirements
 
-- **PowerShell.** Windows PowerShell 5.1 comes with Windows. On macOS and Linux, install PowerShell 7 (`pwsh`) first. So far the plugin has only been tested on Windows.
+- **PowerShell.** Windows PowerShell 5.1 comes with Windows. On macOS and Linux, install PowerShell 7 (`pwsh`) first. So far the plugin has only been tested on Windows, where both versions pass.
 - **Callers that can run commands and read and write files.** An agent without a shell cannot use the plugin.
 - **A capable agent for `/localize`.** Setting up a member means probing a CLI and writing and debugging its adapter. Any caller can use `/call-agents` afterwards.
 
