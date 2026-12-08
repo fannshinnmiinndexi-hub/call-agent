@@ -11,6 +11,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 | 2026-10-10 | Windows 11 Pro | 7.6.6 | Claude Code 2.1.294 | claude, codex, grok, dsh | `conformance.ps1` for all four | All 8 pass for all four |
 | 2026-10-10 | Windows 11 Pro | 5.1 | Codex 0.161.0 | none | `/localize check` | Stopped before testing, correctly: Codex's own instructions forbid the home folder, and the skill says to stay within your own limits |
 | 2026-10-10 | Windows 11 Pro | 5.1 and 7.6.6 | Claude Code 2.1.294 | the fake member (`tests/fake`) | `tests/selftest.ps1` | All 19 pass in both: exact brief round trip (quotes, tab, Chinese, emoji), 300,000-character brief and answer, sessions, `-Model`, `-Extra` with spaces, `-Dir` with spaces, member flag and guard, six error cases, batch order and parallelism, and the time limit stopping a process the member started. A control run confirmed that process does write its file when not stopped |
+| 2026-12-08 | GitHub Actions: Windows Server 2025, Ubuntu 26.04, macOS 26 (arm64) | 5.1 and 7.6.10 on Windows; 7.6.10 on Linux and macOS | the workflow | the fake member (`tests/fake`) | `tests/selftest.ps1` through `.github/workflows/selftest.yml`, on the first push to GitHub | All 19 pass on each system and in each PowerShell |
 
 ## Test scripts
 
@@ -21,7 +22,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 
 ## Not tested yet
 
-- macOS and Linux. Both PowerShell versions pass on Windows; the self-test covers what differs by system (starting and stopping processes, paths, quoting, encoding) and is ready to run there, either through the GitHub workflow or by hand. Each agent CLI's own behaviour on those systems still needs `/localize` there.
+- Real agent CLIs on macOS and Linux. The self-test passes there (2026-12-08), which covers what differs by system in the runner: starting and stopping processes, paths, quoting, encoding. Each agent CLI's own behaviour on those systems still needs `/localize` there.
 - Codex as a caller doing real work: it needs its own instructions to allow the home folder first.
 - Gemini or any other agent as a member or caller.
 

@@ -1,6 +1,6 @@
 # call-agents
 
-Version 0.2.1 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 and PowerShell 7; see `tests/tested-on.md`.
+Version 0.2.2 (2026-12-08). The self-test passes on Windows, Linux and macOS; real agent CLIs have been set up and used on Windows only. See `tests/tested-on.md`.
 
 **call-agents** lets one AI agent call other AI agents installed on the same computer, such as Claude, Codex, Gemini or Grok, as if they were its own subagents. The caller writes a brief, a member runs it in its own CLI with its own model and tools, and the answer comes back to the caller to check. Use it when a different model is the point: an independent second solve, a source only one agent can reach, or a strength the caller lacks. The plugin works with any agent as caller and any set of members. It ships no fixed list of agents; `/localize` finds the CLIs installed on a computer and sets each one up.
 
@@ -12,7 +12,7 @@ Version 0.2.1 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 
 
 ## Requirements
 
-- **PowerShell.** Windows PowerShell 5.1 comes with Windows. On macOS and Linux, install PowerShell 7 (`pwsh`) first. So far the plugin has only been tested on Windows, where both versions pass.
+- **PowerShell.** Windows PowerShell 5.1 comes with Windows. On macOS and Linux, install PowerShell 7 (`pwsh`) first. The self-test passes on Windows with both versions and on Linux and macOS with PowerShell 7.
 - **Callers that can run commands and read and write files.** An agent without a shell cannot use the plugin.
 - **A capable agent for `/localize`.** Setting up a member means probing a CLI and writing and debugging its adapter. Any caller can use `/call-agents` afterwards.
 
@@ -21,3 +21,9 @@ Version 0.2.1 (2026-10-10). Tested on Windows only, with Windows PowerShell 5.1 
 Keep this folder in one place, then make the two skills visible to each agent that will act as a caller: link or copy `skills/call-agents` and `skills/localize` into that agent's skills folder, or tell the agent in its instructions where the two `SKILL.md` files are. The skills find the runner through this folder, so don't move it after installing. Finally, ask any caller to run `/localize`. Run it again whenever you install, update or remove an agent CLI.
 
 To check the runner on a new computer before setting up any agent, run `tests/selftest.ps1`. It uses a fake member, so it needs no accounts and costs nothing.
+
+## Changes
+- 0.2.2 (2026-12-08): published on GitHub. The `/call-agents` description is quoted, so strict YAML parsers accept the skill's frontmatter (its "the point: an" read as a nested mapping). First self-test runs on Linux and macOS, through the GitHub workflow: all 19 pass.
+- 0.2.1 (2026-10-10): a fake member (`tests/fake`) and `tests/selftest.ps1`, 19 tests of the runner with no agent accounts and no cost; a GitHub workflow to run them on Windows, Linux and macOS.
+- 0.2 (2026-10-10): `tests/runner-tests.ps1`, end-to-end tests of the runner's options with a real member. Contract rule 6: scripts stay ASCII-only, since Windows PowerShell 5.1 misreads UTF-8 scripts without a byte-order mark. PowerShell 7 proven on Windows.
+- 0.1 (2026-10-09): first version. The runner, the adapter contract and its test, recipes for Claude Code, Codex, Grok and DeepSeek, and the two skills. Tested on Windows 11 with Claude and Grok as callers.
