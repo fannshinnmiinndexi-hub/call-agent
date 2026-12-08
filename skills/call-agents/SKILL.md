@@ -1,6 +1,6 @@
 ---
 name: call-agents
-description: Call other AI agents installed on this computer (such as Claude, Codex, Gemini or Grok) as members, like subagents that are different models, and get their answers back. Use when a different model is the point: an independent second solve of an important result, a source only one agent can reach, or a strength you lack. Also use when the user asks to "ask Codex", "get a second opinion from Gemini" and the like.
+description: 'Call other AI agents installed on this computer (such as Claude, Codex, Gemini or Grok) as members, like subagents that are different models, and get their answers back. Use when a different model is the point: an independent second solve of an important result, a source only one agent can reach, or a strength you lack. Also use when the user asks to "ask Codex", "get a second opinion from Gemini" and the like.'
 ---
 
 # Call agents
