@@ -6,6 +6,7 @@
   <img alt="Windows, Linux, macOS" src="https://img.shields.io/badge/self--test-Windows%20%7C%20Linux%20%7C%20macOS-3b82c4?style=flat-square">
   <img alt="PowerShell 5.1 and 7" src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207-3a9f6b?style=flat-square">
   <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/built%20with-Claude%20Code-d97757?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7a7870?style=flat-square"></a>
 </p>
 
 <img alt="How it works: a caller agent sends a brief to the runner, which sends it through an adapter to each member (Claude Code, Codex, Grok, DeepSeek or any other agent CLI) in parallel and returns each answer with its session id. Below: /localize finds the CLIs, writes an adapter for each, tests it against the contract and lists the members that pass" src="docs/images/how-it-works.svg">
@@ -37,3 +38,7 @@ To check the runner on a new computer before setting up any agent, run `tests/se
 - 0.2.1 (2026-10-10): a fake member (`tests/fake`) and `tests/selftest.ps1`, 19 tests of the runner with no agent accounts and no cost; a GitHub workflow to run them on Windows, Linux and macOS.
 - 0.2 (2026-10-10): `tests/runner-tests.ps1`, end-to-end tests of the runner's options with a real member. Contract rule 6: scripts stay ASCII-only, since Windows PowerShell 5.1 misreads UTF-8 scripts without a byte-order mark. PowerShell 7 proven on Windows.
 - 0.1 (2026-10-09): first version. The runner, the adapter contract and its test, recipes for Claude Code, Codex, Grok and DeepSeek, and the two skills. Tested on Windows 11 with Claude and Grok as callers.
+
+## Licence
+
+MIT, in `LICENSE`.
