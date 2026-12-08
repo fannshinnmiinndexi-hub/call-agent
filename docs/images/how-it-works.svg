@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<style>
+.box{fill:#f6f3ee;stroke:#8a7f76;stroke-width:1.2}.hi{fill:#fde2c0;stroke:#d9822b}.mem{fill:#dbe9f6;stroke:#3f78ad}.ad{fill:#ffffff;stroke:#8a7f76;stroke-dasharray:4 3}
+.t{font-size:16px;font-weight:600;fill:#2b2521}.s{font-size:12.5px;fill:#5d544d}.m{font-family:ui-monospace,Consolas,monospace;font-size:12px;fill:#5d544d}
+.a{stroke:#6b6158;stroke-width:1.6;fill:none}.r{stroke:#d9822b;stroke-width:1.6;fill:none;stroke-dasharray:6 4}.lab{font-size:12px;fill:#6b6158;font-style:italic}.labr{font-size:12px;fill:#b0621c;font-style:italic}
+.band{fill:none;stroke:#b5aca3;stroke-width:1;stroke-dasharray:3 4}.bt{font-size:13px;font-weight:600;fill:#2b2521}
+#ah path{fill:#6b6158}#ahr path{fill:#d9822b}
+@media (prefers-color-scheme:dark){
+.box{fill:#1f1c19;stroke:#8a7f76}.hi{fill:#4a2e12;stroke:#f0a24a}.mem{fill:#16283a;stroke:#7fb0dc}.ad{fill:#151311;stroke:#8a7f76}
+.t,.bt{fill:#eee8e0}.s,.m{fill:#b3aaa0}.a{stroke:#a59b91}.r{stroke:#f0a24a}.lab{fill:#a59b91}.labr{fill:#f0b26c}.band{stroke:#5d544d}
+#ah path{fill:#a59b91}#ahr path{fill:#f0a24a}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+
+<rect class="box" x="20" y="96" width="230" height="150" rx="10"/>
+<text class="t" x="38" y="126">Caller</text>
+<text class="s" x="38" y="148">any agent with a shell</text>
+<text class="s" x="38" y="176">/call-agents:</text>
+<text class="s" x="38" y="194">choose members, write the</text>
+<text class="s" x="38" y="212">brief, then check the answer</text>
+
+<rect class="box hi" x="320" y="96" width="220" height="150" rx="10"/>
+<text class="t" x="338" y="126">Runner</text>
+<text class="m" x="338" y="148">runner/ask.ps1</text>
+<text class="s" x="338" y="176">sends each brief, all</text>
+<text class="s" x="338" y="194">members in parallel, with</text>
+<text class="s" x="338" y="212">a time limit; keeps no records</text>
+
+<path class="a" d="M250 150 H316" marker-end="url(#ah)"/><text class="lab" x="262" y="140">brief</text>
+<path class="r" d="M320 200 H254" marker-end="url(#ahr)"/><text class="labr" x="256" y="222">answer +</text><text class="labr" x="256" y="237">session id</text>
+
+<g>
+<rect class="ad" x="600" y="30" width="96" height="40" rx="6"/><text class="m" x="648" y="55" text-anchor="middle">adapter</text>
+<rect class="box mem" x="730" y="30" width="210" height="40" rx="8"/><text class="t" x="746" y="55">Claude Code</text>
+<rect class="ad" x="600" y="88" width="96" height="40" rx="6"/><text class="m" x="648" y="113" text-anchor="middle">adapter</text>
+<rect class="box mem" x="730" y="88" width="210" height="40" rx="8"/><text class="t" x="746" y="113">Codex</text>
+<rect class="ad" x="600" y="146" width="96" height="40" rx="6"/><text class="m" x="648" y="171" text-anchor="middle">adapter</text>
+<rect class="box mem" x="730" y="146" width="210" height="40" rx="8"/><text class="t" x="746" y="171">Grok</text>
+<rect class="ad" x="600" y="204" width="96" height="40" rx="6"/><text class="m" x="648" y="229" text-anchor="middle">adapter</text>
+<rect class="box mem" x="730" y="204" width="210" height="40" rx="8"/><text class="t" x="746" y="229">DeepSeek</text>
+<rect class="ad" x="600" y="262" width="96" height="40" rx="6"/><text class="m" x="648" y="287" text-anchor="middle">adapter</text>
+<rect class="box mem" x="730" y="262" width="210" height="40" rx="8" style="stroke-dasharray:4 3"/><text class="s" x="746" y="287">any other agent CLI</text>
+<path class="a" d="M696 50 H726" marker-end="url(#ah)"/><path class="a" d="M696 108 H726" marker-end="url(#ah)"/><path class="a" d="M696 166 H726" marker-end="url(#ah)"/><path class="a" d="M696 224 H726" marker-end="url(#ah)"/><path class="a" d="M696 282 H726" marker-end="url(#ah)"/>
+<path class="a" d="M540 171 C570 171 570 50 596 50" marker-end="url(#ah)"/>
+<path class="a" d="M540 171 C570 171 570 108 596 108" marker-end="url(#ah)"/>
+<path class="a" d="M540 171 H596" marker-end="url(#ah)"/>
+<path class="a" d="M540 171 C570 171 570 224 596 224" marker-end="url(#ah)"/>
+<path class="a" d="M540 171 C570 171 570 282 596 282" marker-end="url(#ah)"/>
+<text class="lab" x="940" y="20" text-anchor="end">members, each with its own CLI, model and tools</text>
+</g>
+
+<rect class="band" x="20" y="340" width="920" height="110" rx="10"/>
+<text class="bt" x="40" y="368">/localize, once per computer</text>
+<text class="s" x="40" y="398">1  find the agent CLIs</text><text class="s" x="40" y="416">    installed here</text>
+<path class="a" d="M205 400 H245" marker-end="url(#ah)"/>
+<text class="s" x="255" y="398">2  write an adapter for</text><text class="s" x="255" y="416">    each one, from a recipe</text>
+<path class="a" d="M430 400 H470" marker-end="url(#ah)"/>
+<text class="s" x="480" y="398">3  test it against the contract</text><text class="m" x="480" y="416">    conformance.ps1</text>
+<path class="a" d="M675 400 H715" marker-end="url(#ah)"/>
+<text class="s" x="725" y="398">4  list the members that pass</text><text class="m" x="725" y="416">    ~/.call-agents/members.json</text>
+</svg>

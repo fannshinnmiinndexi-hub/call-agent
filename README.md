@@ -1,5 +1,15 @@
 # call-agents
 
+<p>
+  <img alt="Version 0.2.2" src="https://img.shields.io/badge/version-0.2.2-d97757?style=flat-square">
+  <a href="https://github.com/fannshinnmiinndexi-hub/call-agent/actions/workflows/selftest.yml"><img alt="Self-test" src="https://github.com/fannshinnmiinndexi-hub/call-agent/actions/workflows/selftest.yml/badge.svg"></a>
+  <img alt="Windows, Linux, macOS" src="https://img.shields.io/badge/self--test-Windows%20%7C%20Linux%20%7C%20macOS-3b82c4?style=flat-square">
+  <img alt="PowerShell 5.1 and 7" src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207-3a9f6b?style=flat-square">
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/built%20with-Claude%20Code-d97757?style=flat-square"></a>
+</p>
+
+<img alt="How it works: a caller agent sends a brief to the runner, which sends it through an adapter to each member (Claude Code, Codex, Grok, DeepSeek or any other agent CLI) in parallel and returns each answer with its session id. Below: /localize finds the CLIs, writes an adapter for each, tests it against the contract and lists the members that pass" src="docs/images/how-it-works.svg">
+
 Version 0.2.2 (2026-12-08). The self-test passes on Windows, Linux and macOS; real agent CLIs have been set up and used on Windows only. See `tests/tested-on.md`.
 
 **call-agents** lets one AI agent call other AI agents installed on the same computer, such as Claude, Codex, Gemini or Grok, as if they were its own subagents. The caller writes a brief, a member runs it in its own CLI with its own model and tools, and the answer comes back to the caller to check. Use it when a different model is the point: an independent second solve, a source only one agent can reach, or a strength the caller lacks. The plugin works with any agent as caller and any set of members. It ships no fixed list of agents; `/localize` finds the CLIs installed on a computer and sets each one up.
